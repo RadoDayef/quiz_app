@@ -1,6 +1,8 @@
 import 'package:flutter/material.dart';
+import 'package:quiz_app/core/router/routes.dart';
 import 'package:quiz_app/features/question/data/answer.dart';
 import 'package:quiz_app/features/question/data/question.dart';
+import 'package:quiz_app/features/question/ui/widgets/answer_widget.dart';
 import 'package:quiz_app/features/result/ui/result_screen.dart';
 
 class QuestionScreen extends StatefulWidget {
@@ -68,18 +70,14 @@ class _QuestionScreenState extends State<QuestionScreen> {
                   physics: NeverScrollableScrollPhysics(),
                   itemBuilder: (_, int index) {
                     String answer = questions[currentQuestionIndex].answers[index];
-                    return InkWell(
+                    return AnswerWidget(
                       onTap: () {
                         setState(() {
                           currentAnswer = index;
                         });
                       },
-                      child: Container(
-                        padding: EdgeInsets.all(12),
-                        alignment: Alignment.center,
-                        decoration: BoxDecoration(color: currentAnswer != null && currentAnswer == index ? Colors.amber : Colors.white, borderRadius: BorderRadius.circular(12)),
-                        child: Text(answer, style: TextStyle(color: Colors.black, fontSize: 18)),
-                      ),
+                      answer: answer,
+                      isSelected: currentAnswer != null && currentAnswer == index,
                     );
                   },
                   separatorBuilder: (_, _) {
@@ -99,13 +97,8 @@ class _QuestionScreenState extends State<QuestionScreen> {
                       selectedAnswer: currentAnswer == null ? "" : questions[currentQuestionIndex].answers[currentAnswer!],
                     ),
                   );
-                  for (Answer answer in answers) {
-                    print(answer.rightAnswer == answer.selectedAnswer);
-                    print(answer.rightAnswer);
-                    print(answer.selectedAnswer);
-                  }
                   currentAnswer = null;
-                  currentQuestionIndex >= 3 ? Navigator.of(context).push(MaterialPageRoute(builder: (_) => ResultScreen())) : currentQuestionIndex++;
+                  currentQuestionIndex >= 3 ? Navigator.of(context).pushNamed(Routes.result.name, arguments: answers) : currentQuestionIndex++;
                 });
               },
               child: Container(

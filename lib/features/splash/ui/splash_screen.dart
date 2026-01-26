@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:quiz_app/core/router/routes.dart';
 import 'package:quiz_app/features/question/ui/question_screen.dart';
 
 class SplashScreen extends StatefulWidget {
@@ -12,7 +13,7 @@ class _SplashScreenState extends State<SplashScreen> {
   @override
   void initState() {
     Future.delayed(Duration(seconds: 5), () {
-      Navigator.of(context).pushReplacement(MaterialPageRoute(builder: (_) => QuestionScreen()));
+      Navigator.of(context).pushReplacementNamed(Routes.question.name);
     });
     super.initState();
   }

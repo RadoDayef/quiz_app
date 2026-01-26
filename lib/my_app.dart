@@ -1,5 +1,10 @@
 import 'package:flutter/material.dart';
+import 'package:quiz_app/core/router/router.dart';
+import 'package:quiz_app/features/question/ui/question_screen.dart';
+import 'package:quiz_app/features/result/ui/result_screen.dart';
 import 'package:quiz_app/features/splash/ui/splash_screen.dart';
+
+import 'core/router/routes.dart';
 
 class MyApp extends StatelessWidget {
   const MyApp({super.key});
@@ -12,7 +17,8 @@ class MyApp extends StatelessWidget {
         scaffoldBackgroundColor: Colors.black,
         appBarTheme: AppBarTheme(backgroundColor: Colors.black),
       ),
-      home: SplashScreen(),
+      routes: AppRouter().appRoutes,
+      initialRoute: Routes.splash.name,
     );
   }
 }
